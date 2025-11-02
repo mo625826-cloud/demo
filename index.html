@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>الأيام الحلوة — صفحة رومانسية</title>
+
+  <!-- خط عربي رومانسي -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+  <style>
+    :root{
+      --bg: #000000;         /* أسود صافٍ */
+      --accent: #9b59b6;     /* بنفسجي */
+      --text: #ffffff;
+    }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family: 'Cairo', sans-serif;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+    }
+
+    .wrap{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:2rem 1rem;
+      box-sizing:border-box;
+    }
+
+    .card{
+      width:100%;
+      max-width:960px;
+      background: rgba(255,255,255,0.02);
+      padding:2rem;
+      border-radius:14px;
+      text-align:center;
+      border:1px solid rgba(155,89,182,0.06);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+    }
+
+    h1.title{
+      color:var(--accent);
+      font-size:2.1rem;
+      font-weight:700;
+      margin-bottom:.4rem;
+    }
+    .decor{
+      height:4px;
+      width:100px;
+      background:var(--accent);
+      margin: .6rem auto 1.2rem;
+      border-radius:4px;
+      opacity:0.95;
+    }
+    p.lead{
+      color:rgba(255,255,255,0.9);
+      font-size:1.05rem;
+      line-height:1.6;
+      margin-bottom:1.6rem;
+    }
+
+    /* carousel */
+    .carousel-item img{
+      object-fit:cover;
+      border-radius:12px;
+      max-height:420px;
+      width:100%;
+      box-shadow: 0 8px 30px rgba(155,89,182,0.12);
+    }
+
+    /* controls */
+    .controls { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:1rem; }
+
+    .btn-accent{
+      background:var(--accent);
+      color:#fff;
+      border: none;
+      padding: .6rem 1.1rem;
+      border-radius:999px;
+      font-weight:600;
+    }
+    .btn-outline-light {
+      color:#fff !important;
+      border-color: rgba(255,255,255,0.12) !important;
+    }
+
+    /* visualizer canvas */
+    .viz-wrap{
+      margin-top:18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      flex-direction:column;
+    }
+    #vizCanvas{
+      width:100%;
+      max-width:760px;
+      height:70px;
+      border-radius:10px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow: 0 8px 30px rgba(155,89,182,0.06);
+    }
+    .viz-label{
+      font-size:0.95rem;
+      color:rgba(255,255,255,0.8);
+    }
+
+    /* overlay big play (if autoplay blocked) */
+    #bigPlayOverlay{
+      position:fixed;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.75));
+      z-index:9999;
+      gap:16px;
+      flex-direction:column;
+      padding:20px;
+    }
+    #bigPlayOverlay.hidden{ display:none; }
+
+    .big-play-btn{
+      background:var(--accent);
+      color:white;
+      border-radius:999px;
+      padding:18px 28px;
+      font-size:1.1rem;
+      font-weight:700;
+      box-shadow: 0 8px 30px rgba(155,89,182,0.25);
+      border:none;
+    }
+
+    footer{
+      margin-top:28px;
+      color:rgba(255,255,255,0.6);
+      font-size:0.92rem;
+    }
+
+    @media (max-width:480px){
+      h1.title{ font-size:1.5rem; }
+      .card{ padding:1.25rem; }
+      #vizCanvas{ height:58px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <div class="card animate__animated animate__fadeInUp">
+      <!-- Title (fade / slide via animate.css) -->
+      <h1 class="title animate__animated animate__fadeInDown">مينفعش الخلاف بينا <span style="color: #fff">يضيع مننا لو يوم</span></h1>
+      <div class="decor animate__animated animate__fadeIn"></div>
+
+      <p class="lead animate__animated animate__fadeInUp animate__delay-1s">
+        فاكرة أيامنا البسيطة اللي كانت مليانة ضحك؟  
+        مهما صار، اللحظات دي مش هتتبهدل — هي محفوظة جوانا. 💜
+      </p>
+
+      <!-- Carousel (Bootstrap) -->
+      <div id="memoriesCarousel" class="carousel slide animate__animated animate__fadeInUp animate__delay-1s" data-bs-ride="carousel" style="max-width:760px; margin:0 auto;">
+        <div class="carousel-inner">
+          <!-- استبدل src بالصور بتاعتكم -->
+          <div class="carousel-item active">
+            <img src="media/5.jpeg" class="d-block w-100" alt="صورة 1">
+          </div>
+          <div class="carousel-item">
+            <img src="media/6.jpeg" class="d-block w-100" alt="صورة 2">
+          </div>
+          <div class="carousel-item">
+            <img src="media/7.jpeg" class="d-block w-100" alt="صورة 3">
+          </div>
+          <div class="carousel-item">
+            <img src="media/8.jpeg" class="d-block w-100" alt="صورة 3">
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#memoriesCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#memoriesCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <!-- controls: play/pause + visualizer label -->
+      <div class="viz-wrap animate__animated animate__fadeInUp animate__delay-2s">
+        <div class="controls">
+          <button id="playBtn" class="btn-accent">تشغيل الموسيقى ▶</button>
+          <button id="pauseBtn" class="btn btn-outline-light">إيقاف ⏸</button>
+          <button id="msgBtn" class="btn btn-outline-light">كلمة مني ليكي 💌</button>
+        </div>
+
+        <div style="width:100%; margin-top:12px;">
+          <canvas id="vizCanvas"></canvas>
+          <!-- <div class="viz-label">مؤثر صوتي متحرك</div> -->
+        </div>
+      </div>
+
+      <!-- footer / signature -->
+      <footer class="mt-4">
+        منّي ليكي — علشان تفضلي فاكرة إن مهما حصل… أنا مش بنسى. 💜
+      </footer>
+    </div>
+  </div>
+
+  <!-- Modal رسالة -->
+  <div class="modal fade" id="messageModal" tabindex="-1" aria-hidden="true" dir="rtl">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-dark text-light">
+        <div class="modal-header border-0">
+          <h5 class="modal-title">كلمة صغيرة</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="اغلاق"></button>
+        </div>
+        <div class="modal-body">
+          <p>حبيت أقولك إن الأيام الحلوة دي لسه في بالي، ومهما صار — ليكي مكان خاص. 💌</p>
+          <!-- تقدر تغيّر الرسالة دي -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio element — استبدل المسار بمسار ملفك -->
+  <audio id="bgAudio" loop preload="auto" crossorigin="anonymous">
+    <source src="media/1.mp3" type="audio/mpeg">
+    متصفحك لا يدعم الصوت
+  </audio>
+
+  <!-- big overlay play إذا منع المتصفح autoplay -->
+  <div id="bigPlayOverlay" class="hidden" role="dialog" aria-label="اضغط لتشغيل الموسيقى">
+    <div style="text-align:center; color:white;">
+      <div style="font-size:1.05rem; margin-bottom:8px;">اضغط لتشغيل الأغنية</div>
+      <button id="bigPlayBtn" class="big-play-btn">شغّل الموسيقى الآن 🎶</button>
+      <div style="margin-top:12px; font-size:0.95rem; color:rgba(255,255,255,0.8);">
+        (بعض المتصفحات تمنع التشغيل التلقائي — اضغط لمرة واحدة فقط)
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // عناصر
+    const audioEl = document.getElementById('bgAudio');
+    const playBtn = document.getElementById('playBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const bigOverlay = document.getElementById('bigPlayOverlay');
+    const bigPlayBtn = document.getElementById('bigPlayBtn');
+    const msgBtn = document.getElementById('msgBtn');
+
+    // محاولة تشغيل تلقائي عند التحميل
+    async function tryAutoPlay() {
+      try {
+        // حاول تشغيل الصوت
+        await audioEl.play();
+        // لو اشتغل، نخفي الـ overlay
+        bigOverlay.classList.add('hidden');
+        startVisualizer(); // ابدأ الـ visualizer لأن الصوت شغّال
+      } catch (err) {
+        // لو الحماية منعت التشغيل، أظهر overlay للضغط
+        bigOverlay.classList.remove('hidden');
+      }
+    }
+
+    // استدعاء عند التحميل
+    document.addEventListener('DOMContentLoaded', () => {
+      // ابدأ محاولة التشغيل التلقائي
+      tryAutoPlay();
+
+      // شغّل carousel تلقائي
+      const carousel = new bootstrap.Carousel('#memoriesCarousel', {
+        interval: 3500,
+        ride: 'carousel'
+      });
+    });
+
+    // أزرار تحكم
+    playBtn.addEventListener('click', async () => {
+      try {
+        await audioEl.play();
+        startVisualizer();
+      } catch(e) {
+        // لو فضل في مشكلة، أظهر overlay
+        bigOverlay.classList.remove('hidden');
+      }
+    });
+    pauseBtn.addEventListener('click', () => {
+      audioEl.pause();
+      stopVisualizer();
+    });
+
+    bigPlayBtn.addEventListener('click', async () => {
+      try {
+        await audioEl.play();
+        bigOverlay.classList.add('hidden');
+        startVisualizer();
+      } catch(e){
+        console.warn('Playback failed:', e);
+      }
+    });
+
+    // Modal رسالة
+    msgBtn.addEventListener('click', () => {
+      const modal = new bootstrap.Modal(document.getElementById('messageModal'));
+      modal.show();
+    });
+
+    // ----- Visualizer (Web Audio API) -----
+    let audioCtx, sourceNode, analyser, dataArray, rafId;
+    const canvas = document.getElementById('vizCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // تناسب حجم الكانفاس مع العرض الفعلي
+    function resizeCanvas() {
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = Math.floor(canvas.clientWidth * ratio);
+      canvas.height = Math.floor(canvas.clientHeight * ratio);
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function startVisualizer(){
+      if (rafId) return; // شغال مسبقًا
+      if (!audioCtx) {
+        // أنشئ الـ AudioContext وربطه بعنصر الـ audio
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        sourceNode = audioCtx.createMediaElementSource(audioEl);
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 2048;
+        sourceNode.connect(analyser);
+        analyser.connect(audioCtx.destination);
+        dataArray = new Uint8Array(analyser.frequencyBinCount);
+      }
+      // لو كان AudioContext في حالة suspended، حاول تشغيله (بعض المتصفحات تتطلب gesture)
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(()=>{});
+      }
+
+      function renderFrame() {
+        rafId = requestAnimationFrame(renderFrame);
+        analyser.getByteTimeDomainData(dataArray);
+        // رسم موجة بسيطة ناعمة
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        ctx.lineWidth = 2 * (window.devicePixelRatio || 1);
+        ctx.strokeStyle = '#b58ef0'; // بنفسجي فاتح
+        ctx.beginPath();
+        const sliceWidth = canvas.width / dataArray.length;
+        let x = 0;
+        for (let i = 0; i < dataArray.length; i++) {
+          const v = dataArray[i] / 128.0;
+          const y = (v * 0.45 * canvas.height); // تحكم في ارتفاع الموجة
+          if (i === 0) {
+            ctx.moveTo(x, y + canvas.height*0.28);
+          } else {
+            ctx.lineTo(x, y + canvas.height*0.28);
+          }
+          x += sliceWidth;
+        }
+        ctx.stroke();
+
+        // إضافة تدرج خفيف تعبئه تحت الموجة
+        ctx.lineWidth = 0;
+        ctx.globalAlpha = 0.12;
+        ctx.fillStyle = '#9b59b6';
+        ctx.fillRect(0, canvas.height*0.6, canvas.width, canvas.height*0.4);
+        ctx.globalAlpha = 1;
+      }
+      renderFrame();
+    }
+
+    function stopVisualizer(){
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      // نظف الكانفاس
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+    }
+
+    // لو الموسيقى اتوقفت بنهاية الملف، وقف الـ visualizer
+    audioEl.addEventListener('pause', stopVisualizer);
+    audioEl.addEventListener('ended', stopVisualizer);
+    audioEl.addEventListener('play', () => {
+      // لو بدأ التشغيل بدون AudioContext بعد، شغّل visualizer
+      startVisualizer();
+    });
+
+    // لتجربة أفضل: لو حابب تزيد فرص autoplay في متصفحك (سطح مكتب فقط)
+    // - في بعض المتصفحات، إذا كان الصوت "muted" ممكن يعمل autoplay؛ لكن هيكون صامت.
+    // - لا يمكن كودياً تجاوز حاجة "gesture" للمستخدم في أغلب المتصفحات الحديثة.
+
+  </script>
+</body>
+</html>
